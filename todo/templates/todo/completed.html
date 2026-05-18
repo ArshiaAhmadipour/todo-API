@@ -1,0 +1,15 @@
+<header>Completed Tasks</header>
+<ul>
+    {% for task in tasks %}
+        <h3><li> {{task.name}} </li></h3>
+        <h2><li><form method="POST" action="{% url 'todo:toggle_task' task.pk %}">
+    {% csrf_token %}
+    <button type="submit">
+        ✅ Undo 
+    </button>
+</form></li></h2>
+        {%empty%}
+        <p>No Completed Tasks yet.</p>
+    {%endfor%}
+</ul>
+        

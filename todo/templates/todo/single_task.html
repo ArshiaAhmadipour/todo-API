@@ -1,0 +1,28 @@
+<title>Single Task View</title>
+<h1>{{ task.name }}</h1>
+<p> {{ task.description }}
+    {% if task.due_date != None %}
+    <br>
+    {{ task.due_date }}
+    {%endif%}
+    <form method="POST" action="{% url 'todo:toggle_task' task.pk %}">
+    {% csrf_token %}
+    <button type="submit">
+        {% if task.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}
+    </button>
+</form>
+</p>
+<h3> Steps: </h3>
+<ul>
+    {% for step in steps %}
+    <li>{{step.name}} | status: <form method="POST" action="{% url 'todo:toggle_step' step.pk %}">
+    {% csrf_token %}
+    <button type="submit">
+        {% if step.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}
+    </button>
+</form></li>
+    {% endfor %}
+</ul>
+<a href="{% url "todo:add_step" task_id=task.pk %}"> <h2> Add Step </h2> </a>
+<br>
+<a href="{% url "todo:all_tasks"%}"> <h2> All Tasks </h2> </a>

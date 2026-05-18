@@ -1,0 +1,8 @@
+<h1> Adding Step for {{ task.name }} </h1>
+ <h3>
+    <form method="POST" class="post-form">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit" class="save btn btn-default" > Save Step </button>    
+    </form>
+</h3>
