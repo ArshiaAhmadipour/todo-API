@@ -15,7 +15,7 @@
 <h3> Steps: </h3>
 <ul>
     {% for step in steps %}
-    <li>{{step.name}} | status: <form method="POST" action="{% url 'todo:toggle_step' step.pk %}">
+    <li>{{step.name}} <form method="POST" action="{% url 'todo:toggle_step' step.pk %}">
     {% csrf_token %}
     <button type="submit">
         {% if step.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}

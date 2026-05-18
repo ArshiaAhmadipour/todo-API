@@ -4,7 +4,7 @@ from .views import *
 app_name = 'todo'
 
 urlpatterns = [
-   path('tasks/', show_all_tasks, name="all_tasks"),
+   path('', show_all_tasks, name="all_tasks"),
    path('task/<int:id>/', show_single_task, name='single_task'),
    path('add_task/', add_task, name="add_task"),
    path('add_step/<int:task_id>', add_step, name='add_step'),
