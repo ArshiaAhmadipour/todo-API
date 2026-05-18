@@ -56,6 +56,6 @@ def toggle_step(request, step_id):
     
 def show_completed(request):
     if request.method == 'GET':
-        tasks = Task.objects.exclude(is_done=True)
+        tasks = Task.objects.exclude(is_done=False)
         context = {'tasks':tasks}
         return render(request,'todo/completed.html', context)
