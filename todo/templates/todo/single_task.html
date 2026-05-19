@@ -1,28 +1,84 @@
-<title>Single Task View</title>
-<h1>{{ task.name }}</h1>
-<p> {{ task.description }}
-    {% if task.due_date != None %}
-    <br>
-    {{ task.due_date }}
-    {%endif%}
-    <form method="POST" action="{% url 'todo:toggle_task' task.pk %}">
-    {% csrf_token %}
-    <button type="submit">
-        {% if task.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}
-    </button>
-</form>
-</p>
-<h3> Steps: </h3>
-<ul>
-    {% for step in steps %}
-    <li>{{step.name}} <form method="POST" action="{% url 'todo:toggle_step' step.pk %}">
-    {% csrf_token %}
-    <button type="submit">
-        {% if step.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}
-    </button>
-</form></li>
-    {% endfor %}
-</ul>
-<a href="{% url "todo:add_step" task_id=task.pk %}"> <h2> Add Step </h2> </a>
-<br>
-<a href="{% url "todo:all_tasks"%}"> <h2> All Tasks </h2> </a>
+<style>
+    :root {
+        --primary: #0d6efd; --secondary: #6c757d; --success: #198754; --warning: #ffc107;
+        --bg-light: #f8f9fa; --border: #dee2e6; --text: #212529;
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg-light); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    
+    .btn { display: inline-block; padding: 10px 15px; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; text-align: center; font-size: 1rem; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: black; }
+    .btn-block { display: block; width: 100%; box-sizing: border-box; }
+    .btn-danger { background: #dc3545; color: white; }
+
+    
+    .flex-center { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    .text-center { text-align: center; }
+    .text-muted { color: #6c757d; font-size: 0.9em; }
+    
+    .list-group { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 8px; background: white; overflow: hidden;}
+    .list-group li { padding: 15px; border-bottom: 1px solid var(--border); }
+    .list-group li:last-child { border-bottom: none; }
+    .list-group-success { background-color: #d1e7dd; }
+    
+    form p { display: flex; flex-direction: column; gap: 5px; }
+    form input, form textarea { padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; }
+</style>
+
+
+<div class="container" style="max-width: 600px;">
+    <div class="card border-primary">
+        <h2 style="margin-top:0;">{{ task.name }}</h2>
+        <p>{{ task.description }}</p>
+        {% if task.due_date != None %}
+            <p class="text-muted">🗓️ Due: {{ task.due_date }}</p>
+        {% endif %}
+        
+        <form method="POST" action="{% url 'todo:toggle_task' task.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn {% if task.is_done %}btn-warning{% else %}btn-success{% endif %}">
+                {% if task.is_done %} ✅ Undo {% else %} ⬜ Complete {% endif %}
+            </button>
+        </form>
+        <form method="POST" action="{% url 'todo:delete_task' id=task.pk %}" onsubmit="return confirm('Are you sure you want to delete this task completely?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                🗑️ Delete Task
+            </button>
+        </form>
+
+    </div>
+
+    <h3>Steps:</h3>
+    <ul class="list-group" style="margin-bottom: 20px;">
+        {% for step in steps %}
+        <li class="flex-between">
+            <span>{{ step.name }}</span>
+            <form method="POST" action="{% url 'todo:toggle_step' step.pk %}" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" class="btn {% if step.is_done %}btn-warning{% else %}btn-success{% endif %}" style="padding: 5px 10px;">
+                    {% if step.is_done %} ✅ {% else %} ⬜ {% endif %}
+                </button>
+            </form>
+            <form method="POST" action="{% url 'todo:delete_step' id=step.pk %}" onsubmit="return confirm('Delete this step?');" style="margin: 0;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger" style="padding: 5px 10px;">
+                    🗑️
+                </button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="flex-center">
+        <a href="{% url 'todo:add_step' task_id=task.pk %}" class="btn btn-primary">Add Step</a>
+        <a href="{% url 'todo:all_tasks' %}" class="btn btn-secondary">Back to Tasks</a>
+    </div>
+</div>

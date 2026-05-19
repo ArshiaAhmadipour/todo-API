@@ -59,3 +59,17 @@ def show_completed(request):
         tasks = Task.objects.exclude(is_done=False)
         context = {'tasks':tasks}
         return render(request,'todo/completed.html', context)
+    
+def delete_task(request, id):
+    if request.method == "POST":
+        task = get_object_or_404(Task, pk=id)
+        task.delete()
+        return redirect('todo:all_tasks')
+
+def delete_step(request, id):
+    if request.method == "POST":
+        step = get_object_or_404(Step, pk = id)
+        task_id = step.step_task.pk
+        step.delete()
+        return redirect('todo:single_task', pk=task_id)
+    
