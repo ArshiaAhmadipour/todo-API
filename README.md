@@ -1,6 +1,6 @@
 # Django Todo App
 
-A simple task and step tracker built with Django. Mark a task as complete and all its steps auto-complete. Mark all steps as complete and the task auto-completes.
+A very simple and educational task and step tracker built with Django. Mark a task as complete and all its steps auto-complete. Mark all steps as complete and the task auto-completes.
 
 ## Features
 
